@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendario de Adviento 🎄</title>
+<style>
+body{font-family:Arial,sans-serif;background:#0f3d2e;color:white;text-align:center;margin:0;padding:20px}
+h1{font-size:28px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:500px;margin:20px auto}
+.dia{background:#c0392b;border:3px solid #f1c40f;border-radius:12px;padding:20px 0;font-size:22px;font-weight:bold;cursor:pointer}
+.dia.abierto{background:#27ae60}
+#modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.8);align-items:center;justify-content:center}
+.caja{background:white;color:#222;padding:25px;border-radius:15px;max-width:320px;width:90%}
+button{background:#c0392b;color:white;border:none;padding:10px 20px;border-radius:10px;font-size:16px;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>🎄 Calendario de Adviento 🎄</h1>
+<p>¡Abrí una ventanita por día del 1 al 25!</p>
+<div class="grid" id="calendario"></div>
+<div id="modal"><div class="caja"><h2 id="titulo"></h2><p id="texto"></p><button onclick="cerrar()">Cerrar</button></div></div>
+<script>
+const premios=[
+"Día 1: Frase: 'Hoy empezás algo hermoso.' Actividad: Escribí 3 cosas por las que estás agradecido.",
+"Día 2: ¡Premio! Elegí tu canción favorita y escuchala a todo volumen.",
+"Día 3: Actividad: Mandale un mensaje lindo a alguien que querés.",
+"Día 4: Frase: 'Lo bueno tarda, pero llega.'",
+"Día 5: ¡Premio! Hoy tenés permitido comer algo rico sin culpa.",
+"Día 6: Actividad: Dibujá tu Navidad ideal.",
+"Día 7: Frase: 'Sos más fuerte de lo que creés.'",
+"Día 8: ¡Premio! Elegí la peli de hoy, vos mandás.",
+"Día 9: Actividad: Armá una lista de deseos para el 2027.",
+"Día 10: Frase: 'Un día a la vez, todo llega.'",
+"Día 11: ¡Premio! 30 min de descanso total, sin tareas.",
+"Día 12: Actividad: Ayudá a alguien sin que te lo pida.",
+"Día 13: Frase: 'La magia está en los pequeños momentos.'",
+"Día 14: ¡Premio! Pedí tu comida favorita.",
+"Día 15: Actividad: Sacate una foto con algo navideño.",
+"Día 16: Frase: 'Tu esfuerzo vale la pena.'",
+"Día 17: ¡Premio! Hoy no lavas los platos, te toca descansar.",
+"Día 18: Actividad: Escribí una carta para tu yo del futuro.",
+"Día 19: Frase: 'Creé en vos, aunque cueste.'",
+"Día 20: ¡Premio! Elegí el postre de Navidad.",
+"Día 21: Actividad: Bailá tu canción favorita 1 minuto.",
+"Día 22: Frase: 'Lo mejor está por venir.'",
+"Día 23: ¡Premio! Regalo sorpresa: pedí un abrazo.",
+"Día 24: Actividad: Prepará un deseo y pedilo a las 12.",
+"Día 25: 🎅 ¡FELIZ NAVIDAD! Premio final: Sos una persona increíble, ¡te merecés todo lo bueno!"
+];
+const grid=document.getElementById('calendario');
+for(let i=0;i<25;i++){
+let d=document.createElement('div');d.className='dia';d.textContent=i+1;
+d.onclick=()=>{document.getElementById('titulo').textContent='Día '+(i+1);document.getElementById('texto').textContent=premios[i];document.getElementById('modal').style.display='flex';d.classList.add('abierto')};
+grid.appendChild(d);
+}
+function cerrar(){document.getElementById('modal').style.display='none'}
+</script>
+</body>
+</html>
